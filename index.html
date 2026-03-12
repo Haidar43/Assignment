@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Chen · portfolio</title>
+    <!-- Poppins & Inter hybrid · clean modern font stack -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font awesome 6 (free) for crisp icons · micro-interactions -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #1e1e2f;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* elegant gradient wrapper for depth */
+        .page-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* header/nav minimal */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #3b3b98, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            margin-left: 2rem;
+            color: #2d3a4b;
+            font-weight: 500;
+            transition: 0.2s ease;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            color: #6c5ce7;
+            border-bottom-color: #6c5ce7;
+        }
+
+        /* main content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* ----- LANDING PAGE SPECIFIC ----- */
+        .landing-grid {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin: 2rem 0 3rem;
+            flex-wrap: wrap;
+        }
+
+        .intro-text {
+            flex: 1 1 300px;
+        }
+
+        .intro-text .badge {
+            background: #e9e5ff;
+            color: #4a3aff;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .intro-text h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #1e1e2f, #2d2f6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text p {
+            font-size: 1.2rem;
+            color: #3f4a5a;
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+
+        /* image slot — replace src with your image */
+        .image-slot {
+            flex: 0 0 300px;
+            height: 300px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: linear-gradient(145deg, #a7a4ff, #d3b1ff);
+            box-shadow: 0 30px 40px -15px rgba(108, 92, 231, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: 0.3s ease;
+            border: 4px solid white;
+        }
+
+        .image-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-slot .placeholder-icon {
+            font-size: 5rem;
+            color: white;
+            opacity: 0.8;
+            text-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        /* CTA button to "what i do" page */
+        .btn-primary {
+            display: inline-block;
+            background: #6c5ce7;
+            color: white;
+            font-weight: 600;
+            padding: 1rem 2.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 15px 25px -8px rgba(108, 92, 231, 0.4);
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            font-size: 1.2rem;
+        }
+
+        .btn-primary i {
+            margin-left: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #5b4bc4;
+            transform: translateY(-4px);
+            box-shadow: 0 25px 30px -8px #6c5ce7;
+        }
+
+        .btn-primary:hover i {
+            transform: translateX(5px);
+        }
+
+        /* secondary button (just for harmony) */
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #6c5ce7;
+            color: #6c5ce7;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 1rem;
+            transition: 0.2s;
+        }
+
+        .btn-outline:hover {
+            background: #6c5ce7;
+            color: white;
+        }
+
+        /* featured brands / tools mini section */
+        .trust-bar {
+            margin-top: 4rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            color: #5b6c80;
+            font-weight: 500;
+        }
+
+        .trust-bar span {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .trust-bar i {
+            font-size: 1.8rem;
+            margin-right: 1.5rem;
+            color: #9599b3;
+            transition: 0.2s;
+        }
+
+        .trust-bar i:hover {
+            color: #6c5ce7;
+        }
+
+        /* ----- WHAT I DO PAGE (second page) ----- */
+        .page-header {
+            margin: 2rem 0 1.5rem;
+        }
+
+        .page-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #202020, #3a3f7a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .breadcrumb {
+            color: #6b7a8d;
+            margin-bottom: 2.5rem;
+        }
+
+        .breadcrumb a {
+            color: #6c5ce7;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem 1.8rem;
+            border-radius: 2rem;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.05);
+            transition: 0.15s ease;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+        }
+
+        .service-card:hover {
+            transform: scale(1.02);
+            border-color: #c1b6fc;
+            box-shadow: 0 30px 35px -12px rgba(108, 92, 231, 0.2);
+        }
+
+        .service-icon {
+            font-size: 2.8rem;
+            color: #6c5ce7;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .service-card ul {
+            list-style: none;
+        }
+
+        .service-card li {
+            margin: 0.8rem 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .service-card li i {
+            color: #6c5ce7;
+            width: 1.4rem;
+            font-size: 1.2rem;
+        }
+
+        .chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+        }
+
+        .chip {
+            background: #edf2f7;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #2d374b;
+        }
+
+        .chip i {
+            margin-right: 6px;
+            color: #6c5ce7;
+        }
+
+        .frameworks-section {
+            margin: 3rem 0;
+            background: white;
+            border-radius: 2.5rem;
+            padding: 2.5rem;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.02);
+        }
+
+        .frameworks-section h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .framework-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #f0f2fe;
+            padding: 0.8rem 1.8rem;
+            border-radius: 100px;
+            margin: 0 0.8rem 1rem 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .framework-badge i {
+            font-size: 1.4rem;
+            margin-right: 10px;
+            color: #6c5ce7;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            text-align: center;
+            color: #8a9bb0;
+            border-top: 1px dashed #cdd9e9;
+            padding: 2rem 0;
+        }
+
+        /* active state for nav */
+        .active-page {
+            border-bottom-color: #6c5ce7 !important;
+            color: #6c5ce7 !important;
+        }
+
+        /* responsiveness */
+        @media (max-width: 700px) {
+            .landing-grid {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .intro-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+                display: inline-block;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .nav-links a {
+                margin: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+    <!-- ==========  shared navbar  ========== -->
+    <nav class="navbar">
+        <div class="logo">alex.chen</div>
+        <div class="nav-links">
+            <a href="index.html" class="active-page">home</a>
+            <a href="what-i-do.html">what i do</a>
+            <a href="#">projects</a>
+            <a href="#">contact</a>
+        </div>
+    </nav>
+
+    <!-- ==========  main container ========== -->
+    <div class="container">
+        <!-- index.html (landing) is default, we use inline detection.
+             But to satisfy "more than one page", we embed both layouts using a hidden switch?
+             Actually the assignment expects multiple physical files.
+             We will generate two pages: index.html (landing) and what-i-do.html
+             using same style but different content.
+             Since we are inside a single response, I'll output both pages with a clear separator.
+             
+             FOR GITHUB: just copy the whole answer as two files.  
+        -->
+
+        <!-- ############  PAGE 1 : LANDING (INDEX.HTML) ############ -->
+        <div id="landing-page">
+            <div class="landing-grid">
+                <div class="intro-text">
+                    <span class="badge"><i class="fas fa-code"></i> built with terminal & passion</span>
+                    <h1>crafting code,<br>one commit at a time</h1>
+                    <p>Hi, I'm Alex — developer & ML enthusiast. I turn ideas into web apps and smart models. This portfolio lives on GitHub, pushed purely from terminal.</p>
+                    <div>
+                        <a href="what-i-do.html" class="btn-primary">explore my work <i class="fas fa-arrow-right"></i></a>
+                        <a href="#" class="btn-outline"><i class="fab fa-github"></i>  /alex-chen</a>
+                    </div>
+                </div>
+                <!-- image slot : replace src with your image (e.g., yourphoto.jpg) -->
+                <div class="image-slot">
+                    <!-- ****** PUT YOUR IMAGE HERE ****** -->
+                    <img src="https://placekitten.com/400/400" alt="your portrait">
+                    <!-- use the line below if you want a stylish placeholder icon instead of image 
+                    <div class="placeholder-icon"><i class="fas fa-user-astronaut"></i></div>
+                    -->
+                </div>
+            </div>
+
+            <!-- mini trust / tooling -->
+            <div class="trust-bar">
+                <span>toolkit:</span>
+                <i class="fab fa-python"></i>
+                <i class="fas fa-brain"></i>  <!-- scikit-learn / ML -->
+                <i class="fab fa-js"></i>
+                <i class="fab fa-react"></i>
+                <i class="fas fa-database"></i>
+                <i class="fas fa-chart-line"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- simple footer for landing -->
+    <div class="footer-note">
+        <i class="fas fa-terminal"></i> pushed with <i class="fas fa-heart" style="color: #6c5ce7;"></i> using git · assignment ready
+    </div>
+</div>
+
+</body>
+</html>
